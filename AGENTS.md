@@ -2,9 +2,9 @@
 
 ## What this repo is
 
-A flat collection of standalone Tampermonkey (userscript) `.js` files — one script per file, no build step and no tests. Each file is the deliverable; users install it directly into Tampermonkey. The only tooling is Prettier (code formatting); the lone dependency (`prettier`) is dev-only and never ships in the scripts.
+A flat collection of standalone Tampermonkey (userscript) `.js` files — one script per file, no build step and no tests. Each file is the deliverable; users install it directly into Tampermonkey.
 
-There is nothing to build or run from a terminal. Code is formatted with Prettier — run `npm install` once, then `npm run format` to format everything or `npm run format:check` to verify without writing (config in `.prettierrc.json`, editor defaults in `.editorconfig`). Nothing runs Prettier for you, so format before committing. To test a change, install/reload the script in Tampermonkey and exercise it on the target site (watch the `console.log` output, every script prefixes logs with a bracketed tag like `[Claude URL Query]`).
+There is nothing to build. To test a change, install/reload the script in Tampermonkey and exercise it on the target site (watch the `console.log` output, every script prefixes logs with a bracketed tag like `[Claude URL Query]`).
 
 ## Distribution mechanism (critical)
 

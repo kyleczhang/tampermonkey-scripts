@@ -1,0 +1,2 @@
+npx lint-staged --quiet
+node tools/check-version.mjs
