@@ -18,7 +18,7 @@ The owner uses the same muscle memory on every video site. This is the key map a
 | `-`       | skip forward 1 min                                                                                      | ✓                                              | ✓                                    | ✓                                                             |
 | `=`       | skip forward 5 min                                                                                      | **10 min**                                     | ✓                                    | ✓                                                             |
 | `n` / `p` | next / previous video or episode                                                                        | ✓ (native Shift+N / Shift+P)                   | ✓ (player's 下一个 / 上一个 buttons) | —                                                             |
-| `j`       | jump to the end of the video                                                                            | —                                              | ✓                                    | —                                                             |
+| `j`       | done with this video: remove it from 稍后再看 and go to the next one                                    | —                                              | ✓                                    | —                                                             |
 
 Other key-driven features on these sites, in separate scripts:
 
