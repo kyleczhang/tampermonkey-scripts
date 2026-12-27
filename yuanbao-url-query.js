@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Yuanbao URL Query
 // @namespace    http://tampermonkey.net/
-// @version      1.3.6
+// @version      1.3.7
 // @description  Submit Yuanbao prompts via a URL query parameter
 // @author       kyleczhang
 // @match        https://yuanbao.tencent.com/*
@@ -72,33 +72,6 @@ if (savedQuery) {
       }),
     );
     elem.dispatchEvent(new Event("change", { bubbles: true }));
-  };
-
-  const simulateEnter = (elem) => {
-    elem.dispatchEvent(
-      new KeyboardEvent("keydown", {
-        key: "Enter",
-        keyCode: 13,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
-    elem.dispatchEvent(
-      new KeyboardEvent("keypress", {
-        key: "Enter",
-        keyCode: 13,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
-    elem.dispatchEvent(
-      new KeyboardEvent("keyup", {
-        key: "Enter",
-        keyCode: 13,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
   };
 
   const simulateClick = (elem) => {

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Tongyi URL Query
 // @namespace    http://tampermonkey.net/
-// @version      1.0.5
+// @version      1.0.6
 // @description  Submit Tongyi prompts via a URL query parameter
 // @author       kyleczhang
 // @match        https://www.tongyi.com/*
@@ -138,7 +138,6 @@ if (savedQuery) {
   sessionStorage.removeItem("tongyi-query");
 
   const maxWaitTime = 15000;
-  const startTime = Date.now();
   const inputWrapperSelector = 'div[class^="inputOutWrap--"]';
   const textareaSelector = `${inputWrapperSelector} div[class^="chatTextarea--"] textarea, ${inputWrapperSelector} textarea`;
   const sendBtnSelector = `div[class*="operateBtn--"], button[class*="operateBtn--"], div[class*="sendBtn--"], button[class*="sendBtn--"], div[class*="primaryBtn--"], button[class*="primaryBtn--"]`;

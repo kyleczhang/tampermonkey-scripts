@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT URL Query
 // @namespace    http://tampermonkey.net/
-// @version      2.8.1
+// @version      2.8.2
 // @description  Submit ChatGPT prompts via a URL query parameter
 // @author       kyleczhang
 // @match        https://chatgpt.com/*
@@ -57,8 +57,6 @@ if (immediateQuery) {
    * - Send, then verify; escalate through Enter -> click -> requestSubmit,
    *   re-checking "has it already gone out?" before every escalation.
    */
-
-  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const waitFor = (resolver, options = {}) => {
     // Resolves when resolver returns a truthy value, checking on mutations AND polling.

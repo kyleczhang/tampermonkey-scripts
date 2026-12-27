@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Claude URL Query
 // @namespace    http://tampermonkey.net/
-// @version      1.0.3
+// @version      1.0.4
 // @description  Submit Claude prompts via a URL query parameter
 // @author       kyleczhang
 // @match        https://claude.ai/*
@@ -127,7 +127,7 @@ if (immediateQuery) {
   const setComposerText = (elem, text) => {
     elem.focus();
 
-    let inserted = false;
+    let inserted;
     try {
       document.execCommand("selectAll", false);
       document.execCommand("delete", false);
