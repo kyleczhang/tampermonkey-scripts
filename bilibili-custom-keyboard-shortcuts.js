@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Bilibili Custom Keyboard Shortcuts
 // @namespace    http://tampermonkey.net/
-// @version      1.3.0
-// @description  Custom Bilibili video page shortcuts: n / p go to the next / previous episode by clicking the player's native 下一个 / 上一个 buttons; 1 / 2 / 3 / 4 switch the playback rate to 1x / 1.5x / 2x / 3x through the player API, with the player's own toast as feedback; 9 jumps to the end of the video; j removes the current video from 稍后再看 and goes to the next one; - / = skip forward 1 / 5 minutes.
+// @version      1.3.1
+// @description  Custom Bilibili video page shortcuts: n / p go to the next / previous episode by clicking the player's native 下一个 / 上一个 buttons; 1 / 2 / 3 / 4 switch the playback rate to 1x / 1.5x / 2x / 3x through the player API, with the player's own toast as feedback; j jumps to the end of the video; 9 removes the current video from 稍后再看 and goes to the next one; - / = skip forward 1 / 5 minutes.
 // @author       kyleczhang
 // @match        https://www.bilibili.com/video/*
 // @match        https://www.bilibili.com/list/*
@@ -36,7 +36,7 @@
 
   const TOVIEW_DEL_URL = "https://api.bilibili.com/x/v2/history/toview/del";
   const REQUEST_TIMEOUT_MS = 10000;
-  // How long j ignores further presses for the same video.
+  // How long 9 ignores further presses for the same video.
   const REMOVE_GUARD_MS = 3000;
 
   // Don't hijack shortcut keys while the user is typing somewhere.
@@ -135,7 +135,7 @@
     }
   }
 
-  // The video j was last pressed on. Deleting the same list item twice corrupts
+  // The video 9 was last pressed on. Deleting the same list item twice corrupts
   // the page's playlist, so repeated presses have to be ignored until the
   // player has moved on.
   let removingBvid = null;
@@ -220,9 +220,9 @@
         clickControl(NEXT_SELECTOR);
       } else if (key === "p") {
         clickControl(PREV_SELECTOR);
-      } else if (key === "9") {
-        seekToEnd();
       } else if (key === "j") {
+        seekToEnd();
+      } else if (key === "9") {
         // One video per press: holding the key must not clear the list.
         if (!e.repeat) {
           removeAndGoNext();
